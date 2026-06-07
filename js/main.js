@@ -4,6 +4,7 @@ import { fillForm, readForm, resetForm, setDefaultDate } from "./form-view.js";
 import { buildItem, filterItems, loadItems, reduceQuantity, saveItems, upsertItem } from "./items.js";
 import { renderItems, setFilterButtons } from "./list-view.js";
 import { switchView } from "./navigation-view.js";
+import { lookupProductByBarcode } from "./product-lookup.js";
 import { createScanner } from "./scanner.js";
 import { initTheme } from "./theme.js";
 
@@ -36,6 +37,7 @@ function bindEvents() {
   elements.form.addEventListener("submit", handleSubmit);
   elements.clearBtn.addEventListener("click", () => resetForm(elements));
   elements.searchInput.addEventListener("input", render);
+  elements.barcodeInput.addEventListener("change", () => fillKnownBarcode(elements.barcodeInput.value.trim()));
   elements.startScanBtn.addEventListener("click", scanner.start);
   elements.stopScanBtn.addEventListener("click", scanner.stop);
   elements.itemList.addEventListener("click", handleItemAction);
@@ -91,10 +93,10 @@ function handleItemAction(event) {
   }
 }
 
-function fillKnownBarcode(value) {
+async function fillKnownBarcode(value) {
   const known = items.find((item) => item.barcode === value);
   if (!known || elements.itemNameInput.value) {
-    elements.itemNameInput.focus();
+    if (!elements.itemNameInput.value) await fillProductFromLookup(value);
     return;
   }
 
@@ -103,6 +105,23 @@ function fillKnownBarcode(value) {
   elements.locationInput.value = known.location;
   elements.memoInput.value = known.memo || "";
   elements.itemNameInput.focus();
+}
+
+async function fillProductFromLookup(barcode) {
+  elements.itemNameInput.placeholder = "商品情報を検索中...";
+
+  try {
+    const product = await lookupProductByBarcode(barcode);
+    if (product?.name && !elements.itemNameInput.value) {
+      elements.itemNameInput.value = product.name;
+      if (product.memo && !elements.memoInput.value) elements.memoInput.value = product.memo;
+    }
+  } catch {
+    // Lookup is a convenience feature; manual entry remains the fallback.
+  } finally {
+    elements.itemNameInput.placeholder = "牛乳、豚こま肉、豆腐";
+    elements.itemNameInput.focus();
+  }
 }
 
 function persistAndRender() {

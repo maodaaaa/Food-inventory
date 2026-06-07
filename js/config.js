@@ -39,3 +39,8 @@ export const VIDEO_CONSTRAINTS = {
   video: { facingMode: { ideal: "environment" } },
   audio: false
 };
+
+export const PRODUCT_LOOKUP = {
+  endpoint: "https://world.openfoodfacts.org/api/v2/product",
+  fields: ["code", "product_name", "product_name_ja", "generic_name", "brands", "quantity"]
+};
