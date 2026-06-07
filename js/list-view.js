@@ -1,6 +1,5 @@
 import { DEFAULT_ITEM } from "./config.js";
 import { formatDate } from "./date-utils.js";
-import { escapeHtml } from "./html.js";
 import { getExpiryStatus, summarizeItems } from "./items.js";
 
 export function renderItems(elements, visibleItems, allItems) {
@@ -53,4 +52,13 @@ function cardTemplate(item) {
       </div>
     </article>
   `;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
 }

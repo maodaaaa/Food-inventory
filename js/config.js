@@ -30,3 +30,12 @@ export const ITEM_ACTIONS = {
   used: "used",
   delete: "delete"
 };
+
+export const BARCODE_FORMATS = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "qr_code"];
+
+export const ZXING_BROWSER_URL = "https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/+esm";
+
+export const VIDEO_CONSTRAINTS = {
+  video: { facingMode: { ideal: "environment" } },
+  audio: false
+};

@@ -45,3 +45,7 @@
   background: #f1d36f;
   box-shadow: 0 0 16px rgba(241, 211, 111, 0.8);
 }
+
+.scan-actions {
+  margin: 14px 0 18px;
+}
