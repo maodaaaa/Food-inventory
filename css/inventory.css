@@ -1,0 +1,148 @@
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.summary-tile {
+  min-height: 92px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  background: var(--panel);
+}
+
+.summary-tile span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.summary-tile strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.summary-tile.urgent strong {
+  color: var(--warm);
+}
+
+.summary-tile.soon strong {
+  color: var(--gold);
+}
+
+.summary-tile.ok strong {
+  color: var(--cool);
+}
+
+.search {
+  width: min(340px, 100%);
+}
+
+.food-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) 130px 110px 120px;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--accent);
+  border-radius: 8px;
+  padding: 14px;
+  background: var(--panel);
+}
+
+.food-card.expired,
+.food-card.today {
+  border-left-color: var(--warm);
+}
+
+.food-card.soon {
+  border-left-color: var(--gold);
+}
+
+.food-main {
+  min-width: 0;
+}
+
+.food-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.food-title strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+}
+
+.food-title span,
+.food-meta span,
+.date-block span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.food-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.date-block strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: color-mix(in srgb, var(--accent) 13%, var(--panel));
+  color: var(--accent-strong);
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.badge.danger {
+  background: color-mix(in srgb, var(--warm) 18%, var(--panel));
+  color: var(--warm);
+}
+
+.badge.warning {
+  background: color-mix(in srgb, var(--gold) 18%, var(--panel));
+  color: var(--gold);
+}
+
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 220px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state strong {
+  color: var(--ink);
+}

@@ -1,0 +1,30 @@
+export function getElements() {
+  return {
+    form: document.querySelector("#itemForm"),
+    editingIdInput: document.querySelector("#editingId"),
+    itemNameInput: document.querySelector("#itemName"),
+    barcodeInput: document.querySelector("#barcode"),
+    expiryDateInput: document.querySelector("#expiryDate"),
+    expiryTypeInput: document.querySelector("#expiryType"),
+    quantityInput: document.querySelector("#quantity"),
+    locationInput: document.querySelector("#location"),
+    memoInput: document.querySelector("#memo"),
+    itemList: document.querySelector("#itemList"),
+    emptyState: document.querySelector("#emptyState"),
+    searchInput: document.querySelector("#searchInput"),
+    clearBtn: document.querySelector("#clearBtn"),
+    saveBtn: document.querySelector("#saveBtn"),
+    todayCount: document.querySelector("#todayCount"),
+    soonCount: document.querySelector("#soonCount"),
+    totalCount: document.querySelector("#totalCount"),
+    scanStatus: document.querySelector("#scanStatus"),
+    startScanBtn: document.querySelector("#startScanBtn"),
+    stopScanBtn: document.querySelector("#stopScanBtn"),
+    cameraPreview: document.querySelector("#cameraPreview"),
+    scannerFallback: document.querySelector("#scannerFallback"),
+    appTabs: document.querySelectorAll(".app-tab"),
+    viewPanels: document.querySelectorAll(".view-panel"),
+    filterButtons: document.querySelectorAll(".segment"),
+    themeToggle: document.querySelector("#themeToggle")
+  };
+}

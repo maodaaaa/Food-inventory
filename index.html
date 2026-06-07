@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Food inventory</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Food inventory</h1>
+        </div>
+        <div class="top-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="ダークモードに切り替える">☾</button>
+        </div>
+      </header>
+
+      <nav class="app-tabs" role="tablist" aria-label="画面切り替え">
+        <button class="app-tab active" id="scanTab" type="button" role="tab" aria-selected="true" aria-controls="scanPanel" data-view="scan">
+          <span class="app-tab-icon" aria-hidden="true">▣</span>
+          <span>読み取り</span>
+        </button>
+        <button class="app-tab" id="listTab" type="button" role="tab" aria-selected="false" aria-controls="listPanel" data-view="list">
+          <span class="app-tab-icon" aria-hidden="true">✓</span>
+          <span>期限確認</span>
+        </button>
+      </nav>
+
+      <main>
+        <section class="view-panel active" id="scanPanel" role="tabpanel" aria-labelledby="scanTab" data-panel="scan">
+          <div class="scan-layout">
+            <section class="scanner-panel" aria-labelledby="scannerTitle">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Scan</p>
+                  <h2 id="scannerTitle">バーコード登録</h2>
+                </div>
+                <span id="scanStatus" class="status-pill">待機中</span>
+              </div>
+
+              <div class="scanner-frame">
+                <video id="cameraPreview" playsinline muted></video>
+                <div id="scannerFallback" class="scanner-fallback">
+                  <span>|||| ||| |||||</span>
+                </div>
+                <div class="scan-line"></div>
+              </div>
+
+              <div class="scan-actions">
+                <button id="startScanBtn" class="primary-button" type="button">読み取り開始</button>
+                <button id="stopScanBtn" class="ghost-button" type="button" disabled>停止</button>
+              </div>
+            </section>
+
+            <section class="entry-panel" aria-labelledby="entryTitle">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Entry</p>
+                  <h2 id="entryTitle">食材情報</h2>
+                </div>
+              </div>
+
+              <form id="itemForm" class="item-form">
+                <input type="hidden" id="editingId">
+                <div class="field-row">
+                  <label>
+                    商品名
+                    <input id="itemName" name="name" type="text" placeholder="牛乳、豚こま肉、豆腐" required>
+                  </label>
+                  <label>
+                    バーコード
+                    <input id="barcode" name="barcode" type="text" inputmode="numeric" placeholder="読み取りまたは手入力">
+                  </label>
+                </div>
+
+                <div class="field-row">
+                  <label>
+                    期限
+                    <input id="expiryDate" name="expiryDate" type="date" required>
+                  </label>
+                  <label>
+                    種類
+                    <select id="expiryType" name="expiryType">
+                      <option value="consume">消費期限</option>
+                      <option value="best">賞味期限</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="field-row">
+                  <label>
+                    個数
+                    <input id="quantity" name="quantity" type="number" min="1" step="1" value="1" required>
+                  </label>
+                  <label>
+                    保管場所
+                    <select id="location" name="location">
+                      <option value="冷蔵">冷蔵</option>
+                      <option value="冷凍">冷凍</option>
+                      <option value="常温">常温</option>
+                      <option value="野菜室">野菜室</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label>
+                  メモ
+                  <input id="memo" name="memo" type="text" placeholder="開封済み、半分使用、献立メモ">
+                </label>
+
+                <div class="form-actions">
+                  <button class="primary-button" id="saveBtn" type="submit">保存</button>
+                  <button class="ghost-button" id="clearBtn" type="button">クリア</button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" id="listPanel" role="tabpanel" aria-labelledby="listTab" data-panel="list" hidden>
+          <section class="dashboard" aria-labelledby="dashboardTitle">
+            <div class="summary-grid" aria-label="在庫サマリー">
+              <div class="summary-tile urgent">
+                <span>今日まで</span>
+                <strong id="todayCount">0</strong>
+              </div>
+              <div class="summary-tile soon">
+                <span>3日以内</span>
+                <strong id="soonCount">0</strong>
+              </div>
+              <div class="summary-tile ok">
+                <span>在庫数</span>
+                <strong id="totalCount">0</strong>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="segmented" role="tablist" aria-label="表示切替">
+                <button class="segment active" type="button" data-filter="all">すべて</button>
+                <button class="segment" type="button" data-filter="danger">期限近い</button>
+                <button class="segment" type="button" data-filter="expired">期限切れ</button>
+              </div>
+              <input id="searchInput" class="search" type="search" placeholder="商品名・バーコードで検索">
+            </div>
+
+            <div class="list-heading">
+              <h2 id="dashboardTitle">食材リスト</h2>
+            </div>
+
+            <div id="itemList" class="item-list" aria-live="polite"></div>
+            <div id="emptyState" class="empty-state" hidden>
+              <strong>登録された食材はありません</strong>
+              <span>買ってきた食材を読み取るか、手入力で保存してください。</span>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
